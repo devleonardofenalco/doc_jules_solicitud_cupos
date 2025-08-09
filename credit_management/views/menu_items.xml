@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <!-- Main Menu -->
+        <menuitem
+            id="menu_credit_management_root"
+            name="Gestión de Crédito"
+            sequence="10"/>
+
+        <!-- Submenu for Credit Check Wizard -->
+        <menuitem
+            id="menu_credit_check"
+            name="Consultar Cupo de Cliente"
+            parent="menu_credit_management_root"
+            action="credit_management.action_credit_check_wizard"
+            sequence="10"/>
+
+        <!-- Submenu for Credit Requests -->
+        <menuitem
+            id="menu_credit_requests"
+            name="Solicitudes de Cupo"
+            parent="menu_credit_management_root"
+            action="credit_management.action_credit_request"
+            sequence="20"/>
+
+    </data>
+</odoo>

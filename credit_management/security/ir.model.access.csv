@@ -1,0 +1,3 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_credit_request_user,credit.request.user,model_credit_request,base.group_user,1,1,1,0
+access_credit_check_wizard_user,credit.check.wizard.user,model_credit_check_wizard,base.group_user,1,1,1,1

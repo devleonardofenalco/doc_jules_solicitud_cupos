@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <!-- Form View for Credit Request -->
+        <record id="view_credit_request_form" model="ir.ui.view">
+            <field name="name">credit.request.form</field>
+            <field name="model">credit.request</field>
+            <field name="arch" type="xml">
+                <form string="Solicitud de Cupo de Crédito">
+                    <header>
+                        <button name="action_submit_to_bpm" string="Enviar a BPM" type="object" class="btn-primary"
+                                attrs="{'invisible': [('state', '!=', 'draft')]}"/>
+                        <button name="action_approve" string="Aprobar" type="object" class="btn-primary"
+                                attrs="{'invisible': [('state', '!=', 'submitted')]}"/>
+                        <button name="action_reject" string="Rechazar" type="object"
+                                attrs="{'invisible': [('state', '!=', 'submitted')]}"/>
+                        <field name="state" widget="statusbar" statusbar_visible="draft,submitted,approved"/>
+                    </header>
+                    <sheet>
+                        <div class="oe_title">
+                            <h1>
+                                <field name="name" readonly="1"/>
+                            </h1>
+                        </div>
+                        <group>
+                            <group>
+                                <field name="partner_id"/>
+                                <field name="request_type"/>
+                            </group>
+                            <group>
+                                <field name="requested_amount"/>
+                                <field name="approved_amount" attrs="{'invisible': [('state', '!=', 'approved')]}"/>
+                                <field name="currency_id" invisible="1"/>
+                            </group>
+                        </group>
+                        <notebook>
+                            <page string="Información Adicional">
+                                <group>
+                                    <field name="external_bpm_id"/>
+                                </group>
+                            </page>
+                        </notebook>
+                    </sheet>
+                    <div class="oe_chatter">
+                        <field name="message_follower_ids"/>
+                        <field name="activity_ids"/>
+                        <field name="message_ids"/>
+                    </div>
+                </form>
+            </field>
+        </record>
+
+        <!-- Tree View for Credit Request -->
+        <record id="view_credit_request_tree" model="ir.ui.view">
+            <field name="name">credit.request.tree</field>
+            <field name="model">credit.request</field>
+            <field name="arch" type="xml">
+                <tree string="Solicitudes de Cupo de Crédito">
+                    <field name="name"/>
+                    <field name="partner_id"/>
+                    <field name="requested_amount"/>
+                    <field name="approved_amount"/>
+                    <field name="request_type"/>
+                    <field name="state"/>
+                </tree>
+            </field>
+        </record>
+
+        <!-- Search View for Credit Request -->
+        <record id="view_credit_request_search" model="ir.ui.view">
+            <field name="name">credit.request.search</field>
+            <field name="model">credit.request</field>
+            <field name="arch" type="xml">
+                <search string="Buscar Solicitudes">
+                    <field name="name"/>
+                    <field name="partner_id"/>
+                    <filter name="state_draft" string="Borrador" domain="[('state', '=', 'draft')]"/>
+                    <filter name="state_submitted" string="Enviada" domain="[('state', '=', 'submitted')]"/>
+                    <filter name="state_approved" string="Aprobada" domain="[('state', '=', 'approved')]"/>
+                    <group expand="0" string="Agrupar por">
+                        <filter name="group_by_state" string="Estado" context="{'group_by': 'state'}"/>
+                        <filter name="group_by_partner" string="Cliente" context="{'group_by': 'partner_id'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+
+        <!-- Action for Credit Request -->
+        <record id="action_credit_request" model="ir.actions.act_window">
+            <field name="name">Solicitudes de Cupo</field>
+            <field name="res_model">credit.request</field>
+            <field name="view_mode">tree,form</field>
+        </record>
+
+    </data>
+</odoo>
